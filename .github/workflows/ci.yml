@@ -11,7 +11,13 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      # Not actions/checkout: it creates a SHA-1 repository and cannot fetch the
+      # commits of this repository, which uses SHA-256.
+      - name: Checkout
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - name: Tools
         run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-i686 shellcheck
       - name: shellcheck
