@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-i686 shellcheck
+      - name: shellcheck
+        run: |
+          shellcheck install.sh uninstall.sh
+          shellcheck -s sh files/tow.sh.in
+      - name: Tests
+        run: python3 tests/test_cdimage.py -v
+      - name: Build towcda.dll
+        run: make -C towcda
+      - uses: actions/upload-artifact@v4
+        with:
+          name: towcda.dll
+          path: towcda/towcda.dll

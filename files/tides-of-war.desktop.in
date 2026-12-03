@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Tides of War
+Comment=Naval strategy (Devil's Thumb Entertainment, 1998) in Wine
+Exec=@DEST@/tow.sh
+Icon=@DEST@/tow.ico
+Categories=Game;StrategyGame;
+StartupNotify=true
+StartupWMClass=tow.exe

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Start Tides of War (written by tides-of-war-wine's install.sh).
+# The game starts from T:\, a drive that points at its folder: it finds its
+# folder through the process list, which gives the full path only on Windows 9x,
+# and falls back to "\" of the current drive.
+# In a Wayland session Wine's Wayland driver is used (DISPLAY unset), which
+# scales the game's 640x480 mode to the full screen; Xwayland cannot change
+# the resolution, so the game would stay a small window. TOW_X11=1 keeps X11.
+export WINEPREFIX='@PREFIX@'
+if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -z "${TOW_X11:-}" ]; then
+    unset DISPLAY
+fi
+# shellcheck disable=SC1003 # Windows paths: the backslash is not an escape
+exec wine start /wait /d 'T:\' 'T:\TOW.exe'
