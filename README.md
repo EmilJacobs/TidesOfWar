@@ -5,10 +5,10 @@ Interactive, 1998), a naval strategy game for Windows 95/98, playable under
 Wine: full screen, textured ships, CD music from both CDs, and saved campaign
 progress.
 
-You need your own copy of the game: the two CDs of the **English release**, as
-images (`.mds`/`.mdf` as Alcohol 120% writes them, or `.cue`/`.bin`) or as a
-plain `.iso` (no music then, since an ISO holds only the data track). Nothing of
-the game is included here.
+You need your own copy of the game; nothing of the game is included here. See
+[Your copy of the game](#your-copy-of-the-game) for the images `install.sh`
+accepts. About the game: [MobyGames](https://www.mobygames.com/game/42138/tides-of-war/),
+[PCGamingWiki](https://www.pcgamingwiki.com/wiki/Tides_of_War).
 
 ## Usage
 
@@ -27,6 +27,27 @@ Then start **Tides of War** from the applications menu, or run
 
 The game saves your progress by itself when you finish a mission (profile and
 campaign in `Save` in the game folder); there is no saving during a mission.
+
+## Your copy of the game
+
+The game came on two CDs; `install.sh` needs both, as images of the **English
+release** (CD 1 has the volume label `TOW_ANGLISH`, CD 2 `TOW_DARN`; `install.sh`
+tells them apart by that label, so the file names do not matter):
+
+- **Alcohol 120% images** (`.mds` with its `.mdf`): the two images are
+  `TOW_ANGLISH.mds`/`.mdf` (about 813 MB) and `TOW_DARN.mds`/`.mdf`
+  (about 796 MB). This is the form `install.sh` was tested with.
+- **CUE sheets** (`.cue` with one `.bin`, or one `.bin` per track), as a CD
+  ripper writes them with raw sectors (`MODE1/2352` and `AUDIO` tracks). Tested
+  only with synthetic images (`tests/`).
+- **Plain ISO images** (`.iso`): the data track only, so the game runs without
+  its music.
+
+The CD music is part of the images (eight audio tracks on CD 1, nine on CD 2),
+so an `.iso` has no music. A "rip" of the installed game folder is not a CD
+image and is not accepted: the game reads its missions and videos from the CDs.
+`install.sh` checks `TOW.exe` against the English release (SHA-256
+`4cd1a3dd…`), the only version tow_fix supports.
 
 ## Requirements
 
