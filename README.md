@@ -111,6 +111,14 @@ conversion of the real images was checked on the release's `.mds`/`.mdf` images.
 - tow_fix's other features (integer scaling, Direct3D 11 output, smooth motion)
   are off: untested under Wine.
 
+## How this was made
+
+This project was written with [Claude Code](https://claude.com/claude-code), an
+AI coding agent by Anthropic: the analysis of why the game fails under Wine
+(traces, disassembly of `TOW.exe`), the scripts, the `towcda` driver and this
+README. A human maintainer directed the work, tested the game at every step, and
+reviews and signs the commits.
+
 ## Licence
 
 MIT (see `LICENSE`) for the code in this repository. Tides of War and its files
