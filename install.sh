@@ -197,7 +197,9 @@ python3 -I "$here/tools/peicon.py" "$game/TOW.exe.bak" "$dest/tow.ico" || true
 apps=${XDG_DATA_HOME:-$HOME/.local/share}/applications
 mkdir -p "$apps"
 sed -e "s|@DEST@|$dest|g" "$here/files/tides-of-war.desktop.in" > "$apps/tides-of-war.desktop"
-command -v update-desktop-database >/dev/null && update-desktop-database "$apps" 2>/dev/null || true
+if command -v update-desktop-database >/dev/null; then
+    update-desktop-database "$apps" 2>/dev/null || true
+fi
 
 say "Done"
 echo "Start the game from the menu (Tides of War) or with: $dest/tow.sh"

@@ -10,5 +10,6 @@ export WINEPREFIX='@PREFIX@'
 if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -z "${TOW_X11:-}" ]; then
     unset DISPLAY
 fi
-# shellcheck disable=SC1003 # Windows paths: the backslash is not an escape
+# Windows paths: the backslash before the quote is not an escape.
+# shellcheck disable=SC1003
 exec wine start /wait /d 'T:\' 'T:\TOW.exe'
